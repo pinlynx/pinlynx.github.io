@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ config.site_description }}">
+  <title>PinLynx — From Python to pins.</title>
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <link rel="stylesheet" href="{{ 'assets/pinlynx.css' | url }}">
+  <meta name="theme-color" content="#123a31">
+</head>
+<body class="pl-home">
+  <a class="pl-skip" href="#main">Skip to content</a>
+  <header class="pl-nav pl-wrap">
+    <a class="pl-brand" href="{{ '.' | url }}" aria-label="PinLynx home"><span aria-hidden="true">↗</span> PinLynx</a>
+    <nav aria-label="Main navigation">
+      <a href="#idea">What it does</a>
+      <a href="{{ 'guide/' | url }}">Documentation</a>
+      <a href="https://github.com/pinlynx">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="pl-hero pl-wrap">
+      <div class="pl-hero-copy">
+        <p class="pl-eyebrow"><span class="pl-dot" aria-hidden="true"></span> IN DEVELOPMENT</p>
+        <h1>From Python<br>to <em>pins.</em></h1>
+        <p class="pl-lead">Control mikroBUS™ add-ons over USB from Python on your computer.</p>
+        <p class="pl-muted">Read sensors, capture serial logs, and automate tests from the same script.</p>
+        <div class="pl-actions">
+          <a class="pl-button" href="{{ 'guide/' | url }}">Read the quickstart <span aria-hidden="true">↗</span></a>
+          <a class="pl-text-link" href="#idea">What it does <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="pl-signal">
+        <div class="pl-diagram-top">ONE USB CONNECTION</div>
+        <svg viewBox="0 0 540 390" role="img" aria-labelledby="signal-title signal-desc">
+          <title id="signal-title">How PinLynx connects Python to an add-on</title>
+          <desc id="signal-desc">Python on a computer connects over USB to PinLynx, which provides I2C, UART, SPI, and digital and analog I/O.</desc>
+          <defs>
+            <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3b6657"/></pattern>
+          </defs>
+          <rect width="540" height="390" fill="url(#dots)"/>
+          <rect x="30" y="150" width="115" height="88" rx="12" class="pl-svg-box"/>
+          <text x="87" y="182" class="pl-svg-label" text-anchor="middle">PYTHON</text>
+          <text x="87" y="207" class="pl-svg-sub" text-anchor="middle">your computer</text>
+          <path d="M145 194 H202" class="pl-wire"/>
+          <text x="175" y="180" class="pl-svg-sub" text-anchor="middle">USB</text>
+          <rect x="202" y="127" width="125" height="135" rx="16" class="pl-svg-device"/>
+          <text x="264" y="181" class="pl-svg-name" text-anchor="middle">PinLynx</text>
+          <text x="264" y="207" class="pl-svg-sub" text-anchor="middle">the bridge</text>
+          <path d="M327 163 H373 V84 H403 M327 185 H403 M327 208 H373 V280 H403 M327 231 H353 V342 H403" class="pl-wire"/>
+          <circle cx="327" cy="163" r="4" class="pl-svg-pin"/>
+          <circle cx="327" cy="185" r="4" class="pl-svg-pin"/>
+          <circle cx="327" cy="208" r="4" class="pl-svg-pin"/>
+          <circle cx="327" cy="231" r="4" class="pl-svg-pin"/>
+          <text x="415" y="89" class="pl-svg-label">I²C</text>
+          <text x="415" y="190" class="pl-svg-label">UART</text>
+          <text x="415" y="285" class="pl-svg-label">SPI</text>
+          <text x="415" y="347" class="pl-svg-label">GPIO · PWM · ADC</text>
+        </svg>
+      </figure>
+    </section>
+    <section class="pl-section pl-wrap" id="idea">
+      <div class="pl-section-heading"><h2>What you can do</h2><p>Use your usual editor and Python libraries.</p></div>
+      <div class="pl-cards">
+        <article class="pl-card"><span class="pl-number">I²C / SPI</span><h3>Read data and send commands</h3><p>Scan for I²C addresses, read a register, or exchange bytes over SPI.</p></article>
+        <article class="pl-card"><span class="pl-number">UART</span><h3>Capture serial logs</h3><p>Read UART logs while your script talks to an I²C device. No mode switching needed.</p></article>
+        <article class="pl-card"><span class="pl-number">GPIO / PWM / ADC</span><h3>Work with the pins</h3><p>Read and set digital levels, generate PWM, or measure an analog input in millivolts.</p></article>
+      </div>
+    </section>
+    <section class="pl-demo">
+      <div class="pl-wrap pl-demo-grid">
+        <div><h2>Start with a scan</h2><p>Open PinLynx and list the I²C addresses that respond, all from a short Python script.</p><a class="pl-button pl-button-light" href="{{ 'guide/python-api/' | url }}">Explore the Python API <span aria-hidden="true">↗</span></a></div>
+        <div class="pl-terminal"><div class="pl-terminal-bar"><span>PYTHON</span><span aria-hidden="true">● ● ●</span></div><pre><code>from pinlynx import PinLynx
+
+with PinLynx.open("COM7") as dev:
+    addresses = dev.i2c.scan()
+    print([hex(addr) for addr in addresses])</code></pre><p>Replace COM7 with your PinLynx port.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="pl-wrap pl-footer"><a class="pl-brand" href="{{ '.' | url }}">↗ PinLynx</a><div><p>In development. Not yet available for sale.</p><p>Documentation licensed CC-BY-4.0.</p><p>mikroBUS™ is a trademark of MikroElektronika d.o.o. PinLynx is independent and is not affiliated with or endorsed by MikroElektronika.</p></div></footer>
+</body>
+</html>

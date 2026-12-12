@@ -1,0 +1,29 @@
+site_name: PinLynx
+site_description: Control mikroBUS add-ons over USB from Python on your computer. In development.
+site_url: https://pinlynx.github.io/
+repo_url: https://github.com/pinlynx/pinlynx.github.io
+copyright: Docs CC-BY-4.0. mikroBUS is a trademark of MikroElektronika d.o.o.; PinLynx is not affiliated.
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    primary: teal
+    accent: teal
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Documentation:
+      - Quickstart: guide/index.md
+      - Python API: guide/python-api.md
+
+extra_css:
+  - assets/pinlynx.css
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
