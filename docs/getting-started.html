@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install the PinLynx Python SDK and run your first script.">
+  <title>Getting started - PinLynx Docs</title>
+  <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PinLynx documentation home">
+      <img src="../assets/pinlynx-mark.svg" width="30" height="30" alt="">
+      <span>Pin<em>Lynx</em> <small>Docs</small></span>
+    </a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search documentation" aria-label="Search documentation" data-doc-search>
+    </div>
+    <div class="top-actions">
+      <a href="https://github.com/pinlynx">GitHub &#8599;</a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>&#9776;</button>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar-home" href="../">&larr; PinLynx home</a>
+      <p class="sidebar-heading">Documentation</p>
+      <nav aria-label="Documentation navigation">
+        <a href="./">Overview</a>
+        <a class="active" aria-current="page" href="getting-started.html">Getting started</a>
+        <a href="python-api.html">Python API</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <div class="sidebar-status"><strong>IN DEVELOPMENT</strong><br>APIs may change before release.</div>
+    </aside>
+
+    <main class="content">
+      <p class="breadcrumb">PinLynx / Documentation / Getting started</p>
+      <p class="eyebrow">01 / Start</p>
+      <h1>Getting started</h1>
+      <p class="lede">From a fresh Python environment to your first I&sup2;C scan.</p>
+
+      <div class="page-content">
+        <div class="notice"><strong>Development preview</strong><p>PinLynx is not yet available as a product, and the SDK is not yet published to PyPI. These steps assume a development unit and a local copy of the SDK.</p></div>
+
+        <h2 id="install">Install the SDK</h2>
+        <p>Open a terminal in the SDK folder. Python 3.9 or newer is required.</p>
+        <pre class="code"><code># Windows (PowerShell)
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .</code></pre>
+        <pre class="code"><code># Linux / macOS
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .</code></pre>
+
+        <h2 id="connect">Connect and say hello</h2>
+        <ol class="steps">
+          <li><strong>Plug in your add-on, then PinLynx.</strong>Seat the add-on in the mikroBUS&trade; socket before connecting USB.</li>
+          <li><strong>Find the serial port.</strong>Windows: Device Manager &rarr; Ports (for example <code>COM7</code>). Linux: <code>/dev/ttyACM0</code>. macOS: <code>/dev/cu.usbmodem&hellip;</code></li>
+          <li><strong>Run the script below.</strong>Save it as <code>hello_pinlynx.py</code>, replace the port, and run it with the Python from your virtual environment.</li>
+        </ol>
+        <pre class="code"><code data-lang="python">from pinlynx import PinLynx
+
+with PinLynx.open("COM7") as dev:
+    print(dev.info())
+    print("I2C addresses:", [hex(a) for a in dev.i2c.scan()])</code></pre>
+        <p><code>info()</code> confirms the connection and reports the firmware revision. <code>scan()</code> lists the 7-bit addresses that answered. An empty list means no I&sup2;C device responded; the USB connection itself is fine.</p>
+
+        <h2 id="next">Where next</h2>
+        <ul>
+          <li>Read a register, exchange SPI bytes or stream UART logs: <a href="python-api.html">Python API</a>.</li>
+          <li>Something not answering: <a href="troubleshooting.html">Troubleshooting</a>.</li>
+        </ul>
+      </div>
+
+      <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="./"><span>&larr; Previous</span><strong>Overview</strong></a><a class="next" href="python-api.html"><span>Next &rarr;</span><strong>Python API</strong></a></nav>
+      <p class="docs-footer">Documentation licensed CC-BY-4.0. mikroBUS&trade; is a trademark of MikroElektronika d.o.o.; PinLynx is independent and not affiliated with it.</p>
+    </main>
+  </div>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

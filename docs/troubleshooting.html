@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fix common PinLynx connection and bus problems.">
+  <title>Troubleshooting - PinLynx Docs</title>
+  <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PinLynx documentation home">
+      <img src="../assets/pinlynx-mark.svg" width="30" height="30" alt="">
+      <span>Pin<em>Lynx</em> <small>Docs</small></span>
+    </a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search documentation" aria-label="Search documentation" data-doc-search>
+    </div>
+    <div class="top-actions">
+      <a href="https://github.com/pinlynx">GitHub &#8599;</a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>&#9776;</button>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar-home" href="../">&larr; PinLynx home</a>
+      <p class="sidebar-heading">Documentation</p>
+      <nav aria-label="Documentation navigation">
+        <a href="./">Overview</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="python-api.html">Python API</a>
+        <a class="active" aria-current="page" href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <div class="sidebar-status"><strong>IN DEVELOPMENT</strong><br>APIs may change before release.</div>
+    </aside>
+
+    <main class="content">
+      <p class="breadcrumb">PinLynx / Documentation / Troubleshooting</p>
+      <p class="eyebrow">03 / Diagnose</p>
+      <h1>Troubleshooting</h1>
+      <p class="lede">The common problems and the quickest way out of each one.</p>
+
+      <div class="page-content">
+        <h2 id="port">The port is missing or busy</h2>
+        <ul>
+          <li>Try another USB cable; some cables only carry power.</li>
+          <li>Close any serial monitor or terminal that has the port open, then run your script again.</li>
+          <li>On Linux, add your user to the <code>dialout</code> group (or your distribution's equivalent) and log in again.</li>
+        </ul>
+
+        <h2 id="scan-empty">The I&sup2;C scan is empty</h2>
+        <ul>
+          <li>Check the add-on is fully seated and powered at the voltage it expects.</li>
+          <li>Some add-ons need their <code>RST</code> pin high or an enable pin set before they answer.</li>
+          <li>Use the unshifted 7-bit address from the add-on's documentation, for example <code>0x48</code>, not <code>0x90</code>.</li>
+        </ul>
+
+        <h2 id="bus-low">An I&sup2;C call reports the bus held low</h2>
+        <p>An add-on is holding SDA or SCL low, usually after an interrupted transaction. PinLynx tries to recover the bus automatically. If the error persists, reset the add-on with its <code>RST</code> pin or power-cycle it.</p>
+
+        <h2 id="no-reply">A command gets no reply</h2>
+        <p>Reconnect PinLynx and open a new session. Don't blindly repeat a write: it may already have taken effect on the add-on.</p>
+
+        <h2 id="uart-garbage">Serial data looks garbled</h2>
+        <ul>
+          <li>Set <code>dev.uart.baudrate</code> and format to match the add-on exactly.</li>
+          <li>Text after a baud change can start with a few stray bytes. Discard the first partial line.</li>
+        </ul>
+
+        <h2 id="help">Still stuck?</h2>
+        <p>Open an issue on <a href="https://github.com/pinlynx">GitHub</a> with your script, the output of <code>dev.info()</code> and the add-on you're using.</p>
+      </div>
+
+      <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="python-api.html"><span>&larr; Previous</span><strong>Python API</strong></a></nav>
+      <p class="docs-footer">Documentation licensed CC-BY-4.0. mikroBUS&trade; is a trademark of MikroElektronika d.o.o.; PinLynx is independent and not affiliated with it.</p>
+    </main>
+  </div>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

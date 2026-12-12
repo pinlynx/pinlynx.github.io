@@ -1,7 +1,7 @@
-﻿# PinLynx
+# PinLynx
 
-USB to mikroBUS bridge with a Python SDK. Talk to I2C, SPI, UART, GPIO, PWM
-and ADC from your PC.
+USB bridge for mikroBUS™ add-ons. Talk I²C, SPI and UART, drive GPIO and PWM,
+and read analog inputs from one Python script.
 
 **Website and documentation:** https://pinlynx.github.io/
 
@@ -9,34 +9,31 @@ PinLynx is in development and not yet available for sale.
 
 ## What's in this repository
 
-This repository holds the source of the PinLynx website, built with
-[MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
+The PinLynx website: plain HTML, CSS and JavaScript with no build step.
+GitHub Pages serves the `main` branch as-is.
 
 | Path | Contents |
 |---|---|
-| `docs/` | Documentation pages (Quickstart, Python API) and site assets |
-| `overrides/` | Landing page template |
-| `mkdocs.yml` | Site configuration and navigation |
-| `.github/workflows/docs.yml` | Builds the site and publishes it to the `gh-pages` branch |
+| `index.html`, `styles.css`, `script.js` | Landing page and interactive pinout |
+| `docs/` | Documentation: getting started, Python API, troubleshooting |
+| `assets/` | Logo and shared images |
+| `.nojekyll` | Tells GitHub Pages to serve the files without processing |
 
-## Build and preview locally
-
-Requires Python 3.10 or newer.
+## Preview locally
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-mkdocs serve          # live preview at http://127.0.0.1:8000/
-mkdocs build --strict # production build into site/
+python -m http.server 8000
 ```
+
+Then open http://localhost:8000/.
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to the `gh-pages` branch.
-GitHub Pages serves that branch (Settings → Pages → Deploy from a branch →
-`gh-pages`, `/ (root)`).
+Push to `main`. In **Settings → Pages**, set **Source: Deploy from a branch**,
+**Branch: `main`**, **Folder: `/ (root)`**.
 
 ## License
 
-Documentation is licensed under [CC-BY-4.0](LICENSE).
+Documentation and website content are licensed under [CC-BY-4.0](LICENSE).
+mikroBUS™ is a trademark of MikroElektronika d.o.o.; PinLynx is independent and
+not affiliated with it.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Getting started, Python API and troubleshooting for PinLynx, the USB bridge for mikroBUS add-ons.">
+  <title>PinLynx Documentation</title>
+  <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PinLynx documentation home">
+      <img src="../assets/pinlynx-mark.svg" width="30" height="30" alt="">
+      <span>Pin<em>Lynx</em> <small>Docs</small></span>
+    </a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search documentation" aria-label="Search documentation" data-doc-search>
+    </div>
+    <div class="top-actions">
+      <a href="https://github.com/pinlynx">GitHub &#8599;</a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>&#9776;</button>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar-home" href="../">&larr; PinLynx home</a>
+      <p class="sidebar-heading">Documentation</p>
+      <nav aria-label="Documentation navigation">
+        <a class="active" aria-current="page" href="./">Overview</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="python-api.html">Python API</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <div class="sidebar-status"><strong>IN DEVELOPMENT</strong><br>APIs may change before release.</div>
+    </aside>
+
+    <main class="content">
+      <p class="breadcrumb">PinLynx / Documentation</p>
+      <p class="eyebrow">From Python to pins</p>
+      <h1>PinLynx documentation</h1>
+      <p class="lede">Install the Python SDK, talk to your first mikroBUS&trade; add-on, and learn the API for I&sup2;C, SPI, UART, GPIO, PWM and ADC.</p>
+
+      <section class="doc-grid" aria-label="Documentation sections">
+        <a class="doc-card doc-card-wide" href="../#interfaces" data-search-card>
+          <div class="doc-card-top"><span>START HERE / ANIMATED</span><span>&rarr;</span></div>
+          <div><h2>What PinLynx does</h2><p>An interactive pinout that shows which mikroBUS pins each interface uses, with a one-line Python example for each.</p></div>
+        </a>
+        <a class="doc-card" href="getting-started.html" data-search-card>
+          <div class="doc-card-top"><span>01 / START</span><span>&rarr;</span></div>
+          <div><h2>Getting started</h2><p>Install the SDK, find the port and run your first I&sup2;C scan.</p></div>
+        </a>
+        <a class="doc-card" href="python-api.html" data-search-card>
+          <div class="doc-card-top"><span>02 / API</span><span>&rarr;</span></div>
+          <div><h2>Python API</h2><p>I&sup2;C, SPI, UART, GPIO, PWM and ADC with copy-ready examples.</p></div>
+        </a>
+        <a class="doc-card" href="python-api.html#limits" data-search-card>
+          <div class="doc-card-top"><span>03 / REFERENCE</span><span>&rarr;</span></div>
+          <div><h2>Limits</h2><p>Transfer sizes, bus speeds and behaviour you should know about.</p></div>
+        </a>
+        <a class="doc-card" href="troubleshooting.html" data-search-card>
+          <div class="doc-card-top"><span>04 / DIAGNOSE</span><span>&rarr;</span></div>
+          <div><h2>Troubleshooting</h2><p>Missing ports, silent add-ons, unanswered commands and serial-log problems.</p></div>
+        </a>
+      </section>
+      <p class="search-empty" data-search-empty>No matching documentation sections.</p>
+
+      <nav class="page-nav" aria-label="Previous and next page"><a class="next" href="getting-started.html"><span>Next &rarr;</span><strong>Getting started</strong></a></nav>
+      <p class="docs-footer">Documentation licensed CC-BY-4.0. mikroBUS&trade; is a trademark of MikroElektronika d.o.o.; PinLynx is independent and not affiliated with it.</p>
+    </main>
+  </div>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

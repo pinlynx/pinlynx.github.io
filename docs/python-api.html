@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PinLynx Python API for I2C, SPI, UART, GPIO, PWM and ADC.">
+  <title>Python API - PinLynx Docs</title>
+  <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PinLynx documentation home">
+      <img src="../assets/pinlynx-mark.svg" width="30" height="30" alt="">
+      <span>Pin<em>Lynx</em> <small>Docs</small></span>
+    </a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search documentation" aria-label="Search documentation" data-doc-search>
+    </div>
+    <div class="top-actions">
+      <a href="https://github.com/pinlynx">GitHub &#8599;</a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>&#9776;</button>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar-home" href="../">&larr; PinLynx home</a>
+      <p class="sidebar-heading">Documentation</p>
+      <nav aria-label="Documentation navigation">
+        <a href="./">Overview</a>
+        <a href="getting-started.html">Getting started</a>
+        <a class="active" aria-current="page" href="python-api.html">Python API</a>
+        <a class="sub" href="#i2c">I²C</a>
+        <a class="sub" href="#spi">SPI</a>
+        <a class="sub" href="#uart">UART</a>
+        <a class="sub" href="#pins">GPIO, PWM and ADC</a>
+        <a class="sub" href="#limits">Limits</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <div class="sidebar-status"><strong>IN DEVELOPMENT</strong><br>APIs may change before release.</div>
+    </aside>
+
+    <main class="content">
+      <p class="breadcrumb">PinLynx / Documentation / Python API</p>
+      <p class="eyebrow">02 / API</p>
+      <h1>Python API</h1>
+      <p class="lede">One object, every interface. All examples use <code>dev</code> from <code>with PinLynx.open("COM7") as dev:</code>.</p>
+
+      <div class="page-content">
+        <h2 id="i2c">I&sup2;C</h2>
+        <p>Use <code>scan()</code> to find responding addresses, <code>write()</code> and <code>read()</code> for separate transactions, or <code>write_read()</code> to read a register with a repeated START. Replace the example address and register with values from your add-on's documentation.</p>
+        <pre class="code"><code data-lang="python">addresses = dev.i2c.scan()                  # [0x48, ...]
+dev.i2c.write(0x48, b"\x01\x60")            # write a register
+data = dev.i2c.write_read(0x48, b"\x00", 2) # read 2 bytes from register 0
+dev.i2c.set_frequency(400)                  # 100, 400 or 1000 kHz</code></pre>
+        <p>Addresses are unshifted 7-bit values (<code>0x08</code> to <code>0x77</code>). The bus starts at 100 kHz.</p>
+
+        <h2 id="spi">SPI</h2>
+        <p><code>configure()</code> selects a mode (0 to 3) and returns the closest clock that doesn't exceed your requested maximum. <code>transfer()</code> returns one received byte for every byte sent and drives chip select automatically.</p>
+        <pre class="code"><code data-lang="python">clock = dev.spi.configure(mode=0, max_hz=6_000_000)
+reply = dev.spi.transfer(b"\x9f\x00\x00\x00")   # e.g. read a JEDEC ID
+print(clock, reply.hex())</code></pre>
+        <p>Pass <code>hold_cs=True</code> to keep chip select active for the next transfer, or <code>manual_cs=True</code> to leave chip select alone so you can drive it yourself.</p>
+
+        <h2 id="uart">UART</h2>
+        <p><code>dev.uart</code> is a regular <a href="https://pyserial.readthedocs.io/">pySerial</a> connection. It opens at 115200 baud, 8N1; set the baud rate and format your add-on expects.</p>
+        <pre class="code"><code data-lang="python">dev.uart.baudrate = 9600
+dev.uart.write(b"AT\r\n")
+print(dev.uart.readline())   # b"" on timeout</code></pre>
+        <p>UART and the other interfaces travel on separate USB channels, so you can read the log in a background thread while the main script talks I&sup2;C:</p>
+        <pre class="code"><code data-lang="python">import threading
+
+def log():
+    while True:
+        if line := dev.uart.readline():
+            print("log:", line)
+
+threading.Thread(target=log, daemon=True).start()
+temp = dev.i2c.write_read(0x48, b"\x00", 2)</code></pre>
+
+        <h2 id="pins">GPIO, PWM and ADC</h2>
+        <table>
+          <thead><tr><th>Task</th><th>Example</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Read an input</strong></td><td><code>dev.gpio.read("INT")</code></td><td><code>True</code> for high. Omit the name for a dictionary of all levels.</td></tr>
+            <tr><td><strong>Drive an output</strong></td><td><code>dev.gpio.configure("RST", "output", True)</code><br><code>dev.gpio.write("RST", False)</code></td><td>Starts high, then drives low.</td></tr>
+            <tr><td><strong>Generate PWM</strong></td><td><code>dev.pwm.set(1000, 0.25)</code></td><td>1 kHz at 25&nbsp;% duty; returns the actual frequency. <code>dev.pwm.stop()</code> stops and drives low.</td></tr>
+            <tr><td><strong>Read an analog input</strong></td><td><code>dev.adc.read()</code></td><td>Returns <code>raw</code> (12-bit), <code>mv</code> (input millivolts) and <code>vdda_mv</code> (reference).</td></tr>
+          </tbody>
+        </table>
+        <p>Configuring <code>PWM</code> as GPIO stops PWM. Reading the ADC switches <code>AN</code> to analog input.</p>
+
+        <h2 id="limits">Limits</h2>
+        <table>
+          <thead><tr><th>Interface</th><th>Per call</th><th>Speed</th></tr></thead>
+          <tbody>
+            <tr><td><strong>I&sup2;C</strong></td><td>Up to 57 bytes written or read; a combined <code>write_read</code> takes up to 56 + 57 bytes.</td><td>100, 400 or 1000 kHz</td></tr>
+            <tr><td><strong>SPI</strong></td><td>Up to 56 bytes. Use <code>hold_cs=True</code> to chain longer transactions.</td><td>Bus clock up to 12 MHz</td></tr>
+            <tr><td><strong>UART</strong></td><td>Streamed, no per-call limit.</td><td>Any standard baud rate</td></tr>
+          </tbody>
+        </table>
+        <div class="notice"><strong>Bus clock is not throughput</strong><p>The SPI clock is the speed on the wire. Each call is one USB round trip, so many small transfers take longer than the clock suggests. A dedicated fast lane for large SPI transfers is planned.</p></div>
+        <p>Calls never retry automatically. If a command gets no reply, reopen the session; see <a href="troubleshooting.html#no-reply">Troubleshooting</a>.</p>
+      </div>
+
+      <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="getting-started.html"><span>&larr; Previous</span><strong>Getting started</strong></a><a class="next" href="troubleshooting.html"><span>Next &rarr;</span><strong>Troubleshooting</strong></a></nav>
+      <p class="docs-footer">Documentation licensed CC-BY-4.0. mikroBUS&trade; is a trademark of MikroElektronika d.o.o.; PinLynx is independent and not affiliated with it.</p>
+    </main>
+  </div>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
