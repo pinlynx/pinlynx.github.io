@@ -6,7 +6,7 @@
   <meta name="description" content="Install the PinLynx Python SDK and run your first script.">
   <title>Getting started - PinLynx Docs</title>
   <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -40,36 +40,34 @@
       <p class="breadcrumb">PinLynx / Documentation / Getting started</p>
       <p class="eyebrow">01 / Start</p>
       <h1>Getting started</h1>
-      <p class="lede">From a fresh Python environment to your first I&sup2;C scan.</p>
+      <p class="lede">Connect to a Rev C board and check its firmware and status without turning on socket power.</p>
 
       <div class="page-content">
-        <div class="notice"><strong>Development preview</strong><p>PinLynx is not yet available as a product, and the SDK is not yet published to PyPI. These steps assume a development unit and a local copy of the SDK.</p></div>
+        <div class="notice"><strong>Rev C development preview</strong><p>These steps target firmware 1.4.0 and protocol 1.1. Use a development board and an approved copy of the matching SDK source. The instructions do not assume a public package or release.</p></div>
 
         <h2 id="install">Install the SDK</h2>
         <p>Open a terminal in the SDK folder. Python 3.9 or newer is required.</p>
         <pre class="code"><code># Windows (PowerShell)
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .</code></pre>
-        <pre class="code"><code># Linux / macOS
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .</code></pre>
+.\.venv\Scripts\python.exe -m pip install .</code></pre>
 
         <h2 id="connect">Connect and say hello</h2>
         <ol class="steps">
-          <li><strong>Plug in your add-on, then PinLynx.</strong>Seat the add-on in the mikroBUS&trade; socket before connecting USB.</li>
-          <li><strong>Find the serial port.</strong>Windows: Device Manager &rarr; Ports (for example <code>COM7</code>). Linux: <code>/dev/ttyACM0</code>. macOS: <code>/dev/cu.usbmodem&hellip;</code></li>
-          <li><strong>Run the script below.</strong>Save it as <code>hello_pinlynx.py</code>, replace the port, and run it with the Python from your virtual environment.</li>
+          <li><strong>Connect PinLynx with a USB data cable.</strong>Leave the socket empty for this check.</li>
+          <li><strong>Find the board's USB serial number (UID).</strong>Run <code>.\.venv\Scripts\python.exe -m serial.tools.list_ports -v</code>. Compare the list before and after connecting the board and use its 24-character hexadecimal <code>SER</code> value, not the COM port. Do not post your UID publicly.</li>
+          <li><strong>Run the script below.</strong>Save it as <code>hello_pinlynx.py</code>, then run <code>.\.venv\Scripts\python.exe hello_pinlynx.py</code> and enter the UID.</li>
         </ol>
-        <pre class="code"><code data-lang="python">from pinlynx import PinLynx
+        <pre class="code"><code data-lang="python">import pinlynx
 
-with PinLynx.open("COM7") as dev:
-    print(dev.info())
-    print("I2C addresses:", [hex(a) for a in dev.i2c.scan()])</code></pre>
-        <p><code>info()</code> confirms the connection and reports the firmware revision. <code>scan()</code> lists the 7-bit addresses that answered. An empty list means no I&sup2;C device responded; the USB connection itself is fine.</p>
+uid = input("Board USB serial: ").strip()
+with pinlynx.open(serial=uid) as board:
+    print(board.info())
+    print(board.status())</code></pre>
+        <p><code>info()</code> reports the firmware, protocol, capabilities and advertised limits. <code>status()</code> reports current board state, including socket power and faults. Neither call changes socket power. Use one owner and one caller per board.</p>
 
         <h2 id="next">Where next</h2>
         <ul>
-          <li>Read a register, exchange SPI bytes or stream UART logs: <a href="python-api.html">Python API</a>.</li>
+          <li>Before attaching an add-on, read the <a href="python-api.html#socket-power">socket power and signal limits</a>.</li>
           <li>Something not answering: <a href="troubleshooting.html">Troubleshooting</a>.</li>
         </ul>
       </div>

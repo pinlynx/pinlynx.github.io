@@ -6,7 +6,7 @@
   <meta name="description" content="Fix common PinLynx connection and bus problems.">
   <title>Troubleshooting - PinLynx Docs</title>
   <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -43,34 +43,38 @@
       <p class="lede">The common problems and the quickest way out of each one.</p>
 
       <div class="page-content">
-        <h2 id="port">The port is missing or busy</h2>
+        <h2 id="port">The board or UART port is missing or busy</h2>
         <ul>
           <li>Try another USB cable; some cables only carry power.</li>
-          <li>Close any serial monitor or terminal that has the port open, then run your script again.</li>
-          <li>On Linux, add your user to the <code>dialout</code> group (or your distribution's equivalent) and log in again.</li>
+          <li>If <code>pinlynx.open()</code> fails, check the exact USB UID, matching development firmware and SDK, and access to the board's USB command interface. Seeing a COM port does not prove the command interface is accessible.</li>
+          <li>If only <code>board.uart.open()</code> fails, check that the serial interface appears for the same UID. Close any terminal or monitor that has it open.</li>
         </ul>
 
-        <h2 id="scan-empty">The I&sup2;C scan is empty</h2>
+        <h2 id="scan-empty">An I&sup2;C device does not respond</h2>
         <ul>
-          <li>Check the add-on is fully seated and powered at the voltage it expects.</li>
-          <li>Some add-ons need their <code>RST</code> pin high or an enable pin set before they answer.</li>
+          <li>Check seating, wiring and voltage. See <a href="python-api.html#socket-power">socket power and signal safety</a> before enabling power. <code>status()</code> reports switch and fault state, not measured voltages.</li>
+          <li>Check the add-on's reset and enable requirements in its documentation.</li>
           <li>Use the unshifted 7-bit address from the add-on's documentation, for example <code>0x48</code>, not <code>0x90</code>.</li>
         </ul>
 
         <h2 id="bus-low">An I&sup2;C call reports the bus held low</h2>
-        <p>An add-on is holding SDA or SCL low, usually after an interrupted transaction. PinLynx tries to recover the bus automatically. If the error persists, reset the add-on with its <code>RST</code> pin or power-cycle it.</p>
+        <p>Check for a line held low by the add-on or wiring, and check the pull-ups and socket power. Do not change wiring while powered.</p>
+
+        <h2 id="socket-fault">Socket power reports a fault</h2>
+        <p>Check for shorts, excessive load or incorrect wiring before trying again. Only an MCU reset clears a latched socket fault; closing the handle or resynchronizing is not a reset.</p>
 
         <h2 id="no-reply">A command gets no reply</h2>
-        <p>Reconnect PinLynx and open a new session. Don't blindly repeat a write: it may already have taken effect on the add-on.</p>
+        <p>On <code>OutcomeUnknownError</code>, do not replay the command. Use <code>board.recover()</code> to drain and resynchronize the command interface. Successful recovery does not tell you whether the original command took effect. Check the relevant state before issuing another command.</p>
+        <p>Recovery closes UART; reopen it explicitly if needed. If synchronization fails, reset the MCU before reconnecting.</p>
 
         <h2 id="uart-garbage">Serial data looks garbled</h2>
         <ul>
-          <li>Set <code>dev.uart.baudrate</code> and format to match the add-on exactly.</li>
-          <li>Text after a baud change can start with a few stray bytes. Discard the first partial line.</li>
+          <li>Use matching baud rates and 8N1 on both ends. Close and reopen UART to change the baud rate.</li>
+          <li>Check TX/RX wiring, common ground and 3.3 V logic. Try a short exchange at 115200 baud before testing faster rates.</li>
         </ul>
 
         <h2 id="help">Still stuck?</h2>
-        <p>Open an issue on <a href="https://github.com/pinlynx">GitHub</a> with your script, the output of <code>dev.info()</code> and the add-on you're using.</p>
+        <p>When reporting an issue, include the firmware and protocol versions, the error type and the add-on model. Remove the board UID, local paths and other private details from scripts and diagnostics before sharing.</p>
       </div>
 
       <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="python-api.html"><span>&larr; Previous</span><strong>Python API</strong></a></nav>

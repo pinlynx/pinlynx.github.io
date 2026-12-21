@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="PinLynx is a USB bridge for mikroBUS add-ons. Talk I2C, SPI and UART, drive GPIO and PWM, and read analog inputs from one Python script. In development.">
+  <meta name="theme-color" content="#241a16">
+  <meta name="description" content="PinLynx is a Rev C USB bridge for mikroBUS add-ons, with a Python SDK for I2C, SPI, UART, analog input, PWM and socket power. In development.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PinLynx - From Python to pins.">
-  <meta property="og:description" content="One USB cable. Every mikroBUS pin. One Python script.">
+  <meta property="og:description" content="A USB bridge and Python SDK for mikroBUS add-ons. Rev C development preview.">
   <title>PinLynx - From Python to pins.</title>
   <link rel="icon" href="assets/pinlynx-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,53 +33,53 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> IN DEVELOPMENT <span class="eyebrow-divider">/</span> COMING SOON</p>
           <h1 id="hero-title">From Python<br><span class="accent">to pins.</span></h1>
-          <p class="hero-description">A USB bridge for mikroBUS&trade; add-ons.<br>Talk I&sup2;C, SPI and UART, drive GPIO and PWM,<br class="desktop-break"> and read analog inputs, all from one script.</p>
+          <p class="hero-description">A USB bridge for mikroBUS&trade; add-ons.<br>Explore I&sup2;C, SPI, UART, analog input and PWM from Python on Rev C.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="docs/">Read the docs <span aria-hidden="true">&#8599;</span></a>
-            <a class="text-link" href="#interfaces">See it work <span aria-hidden="true">&#8595;</span></a>
+            <a class="text-link" href="#interfaces">Explore the interfaces <span aria-hidden="true">&#8595;</span></a>
           </div>
         </div>
         <figure class="hero-art">
-          <div class="art-label"><span class="status-dot"></span> ONE CABLE. EVERY PIN.</div>
+          <div class="art-label"><span class="status-dot"></span> USB TO MIKROBUS</div>
           <svg class="hero-svg" viewBox="0 0 600 420" role="img" aria-labelledby="hero-art-title">
             <title id="hero-art-title">A laptop running a Python script connects over USB to PinLynx. PinLynx carries the data to an add-on board plugged into its mikroBUS socket.</title>
             <defs>
-              <pattern id="grid-dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#d9dbd0"/></pattern>
+              <pattern id="grid-dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="var(--line)"/></pattern>
             </defs>
             <rect width="600" height="420" rx="10" fill="url(#grid-dots)"/>
 
             <!-- laptop -->
-            <rect x="18" y="128" width="168" height="112" rx="9" fill="#fff" stroke="#3e4740" stroke-width="2"/>
-            <rect x="28" y="138" width="148" height="92" rx="4" fill="#17382e"/>
+            <rect x="18" y="128" width="168" height="112" rx="9" fill="var(--line)" stroke="var(--muted)" stroke-width="2"/>
+            <rect x="28" y="138" width="148" height="92" rx="4" fill="var(--deep)"/>
             <g font-family="Cascadia Code, Consolas, monospace" font-size="9.5">
-              <text x="36" y="157" fill="#d4ed9a">&gt;&gt;&gt; dev.i2c.scan()</text>
-              <text x="36" y="173" fill="#e9ede6">[0x48, 0x76]</text>
-              <text x="36" y="193" fill="#d4ed9a">&gt;&gt;&gt; dev.uart.readline()</text>
-              <text x="36" y="209" fill="#e9ede6">b'boot ok\r\n'</text>
-              <text x="36" y="225" fill="#d4ed9a">&gt;&gt;&gt; <tspan class="caret">_</tspan></text>
+              <text x="36" y="157" fill="var(--accent-light)">&gt;&gt;&gt; import pinlynx</text>
+              <text x="36" y="173" fill="var(--accent-light)">&gt;&gt;&gt; board.info()</text>
+              <text x="36" y="193" fill="var(--ink)">firmware 1.4.0</text>
+              <text x="36" y="209" fill="var(--ink)">protocol 1.1</text>
+              <text x="36" y="225" fill="var(--accent-light)">&gt;&gt;&gt; <tspan class="caret">_</tspan></text>
             </g>
-            <path d="M6 240h192l-10 12H16Z" fill="#e8e9e1" stroke="#3e4740" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 240h192l-10 12H16Z" fill="var(--line)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>
             <text x="102" y="282" text-anchor="middle" class="svg-sub">YOUR PYTHON</text>
 
             <!-- usb cable -->
-            <path id="cable" d="M198 246c40 0 30-24 62-24" fill="none" stroke="#3e4740" stroke-width="5" stroke-linecap="round"/>
+            <path id="cable" d="M198 246c40 0 30-24 62-24" fill="none" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
             <text x="226" y="262" text-anchor="middle" class="svg-sub">USB</text>
             <g class="packets">
-              <circle r="4.5" fill="#2f9e6c" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#cable"/></animateMotion></circle>
-              <circle r="4.5" fill="#d4ed9a" stroke="#17382e" stroke-width="1.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#cable"/></animateMotion></circle>
+              <circle r="4.5" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#cable"/></animateMotion></circle>
+              <circle r="4.5" fill="var(--accent-light)" stroke="var(--deep)" stroke-width="1.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#cable"/></animateMotion></circle>
             </g>
 
             <!-- PinLynx board -->
-            <rect x="262" y="70" width="320" height="300" rx="18" fill="#17382e"/>
-            <rect x="252" y="208" width="18" height="28" rx="3" fill="#b9bdb4" stroke="#3e4740" stroke-width="1.5"/>
+            <rect x="262" y="70" width="320" height="300" rx="18" fill="var(--panel)" stroke="var(--line)"/>
+            <rect x="252" y="208" width="18" height="28" rx="3" fill="var(--muted)" stroke="var(--deep)" stroke-width="1.5"/>
             <g transform="translate(278 84) scale(.36)">
-              <path d="M10 24 13 4l15 12h8L51 4l3 20v22a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12Z" fill="#d4ed9a"/>
-              <circle cx="23" cy="31" r="5" fill="#17382e"/><circle cx="41" cy="31" r="5" fill="#17382e"/>
+              <path d="M10 24 13 4l15 12h8L51 4l3 20v22a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12Z" fill="var(--accent-light)"/>
+              <circle cx="23" cy="31" r="5" fill="var(--deep)"/><circle cx="41" cy="31" r="5" fill="var(--deep)"/>
             </g>
-            <text x="306" y="101" fill="#faf9f6" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">PinLynx</text>
+            <text x="306" y="101" fill="var(--ink)" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">PinLynx</text>
 
             <!-- traces -->
-            <g fill="none" stroke="#2f9e6c" stroke-width="2" class="flow">
+            <g fill="none" stroke="var(--accent)" stroke-width="2" class="flow">
               <path d="M270 222h22v-7h44"/>
               <path d="M270 222h22v19h44"/>
               <path d="M270 222h22v45h44"/>
@@ -90,9 +90,9 @@
 
             <!-- mikroBUS socket -->
             <g class="socket">
-              <rect x="336" y="126" width="20" height="216" rx="3" fill="#0f2720"/>
-              <rect x="506" y="126" width="20" height="216" rx="3" fill="#0f2720"/>
-              <g fill="#d4ed9a">
+              <rect x="336" y="126" width="20" height="216" rx="3" fill="var(--deep)"/>
+              <rect x="506" y="126" width="20" height="216" rx="3" fill="var(--deep)"/>
+              <g fill="var(--accent-light)">
                 <rect x="341" y="132" width="10" height="10" rx="2"/><rect x="341" y="158" width="10" height="10" rx="2"/><rect x="341" y="184" width="10" height="10" rx="2"/><rect x="341" y="210" width="10" height="10" rx="2"/>
                 <rect x="341" y="236" width="10" height="10" rx="2"/><rect x="341" y="262" width="10" height="10" rx="2"/><rect x="341" y="288" width="10" height="10" rx="2"/><rect x="341" y="314" width="10" height="10" rx="2"/>
                 <rect x="511" y="132" width="10" height="10" rx="2"/><rect x="511" y="158" width="10" height="10" rx="2"/><rect x="511" y="184" width="10" height="10" rx="2"/><rect x="511" y="210" width="10" height="10" rx="2"/>
@@ -102,9 +102,9 @@
 
             <!-- add-on (L size) -->
             <g class="addon">
-              <rect x="326" y="112" width="210" height="244" rx="12" fill="#faf9f6" fill-opacity=".1" stroke="#d4ed9a" stroke-width="1.8" stroke-dasharray="7 6"/>
-              <text x="431" y="226" text-anchor="middle" fill="#faf9f6" font-size="15" font-weight="650" font-family="Segoe UI, system-ui, sans-serif">your add-on</text>
-              <text x="431" y="246" text-anchor="middle" fill="#d4ed9a" class="svg-mono">S / M / L SIZE</text>
+              <rect x="326" y="112" width="210" height="244" rx="12" fill="var(--ink)" fill-opacity=".1" stroke="var(--accent-light)" stroke-width="1.8" stroke-dasharray="7 6"/>
+              <text x="431" y="226" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="650" font-family="Segoe UI, system-ui, sans-serif">your add-on</text>
+              <text x="431" y="246" text-anchor="middle" fill="var(--accent-light)" class="svg-mono">S / M / L SIZE</text>
             </g>
             <text x="422" y="392" text-anchor="middle" class="svg-sub">MIKROBUS&trade; SOCKET</text>
           </svg>
@@ -114,7 +114,7 @@
 
       <section class="intro-strip" aria-label="Project at a glance">
         <p>Your editor. Your libraries.<br><strong>Your add-ons.</strong></p>
-        <div><span class="strip-number">06</span><span>Interfaces</span></div>
+        <div><span class="strip-number">05</span><span>Peripheral functions</span></div>
         <div><span class="strip-number">16</span><span>mikroBUS pins</span></div>
         <div class="strip-note">No firmware to write.<br>Just Python.</div>
       </section>
@@ -122,16 +122,16 @@
       <section class="section" id="interfaces" aria-labelledby="interfaces-title">
         <div class="section-heading">
           <div><p class="eyebrow">01 / WHAT IT DOES</p><h2 id="interfaces-title">Pick an interface.</h2></div>
-          <p>Select one to see the pins it uses<br>and the Python that drives them.</p>
+          <p>See the pins and preview SDK calls. Read the <a class="text-link" href="docs/python-api.html#socket-power">socket safety guide</a> before powering anything.</p>
         </div>
 
         <div class="explorer">
           <div class="picker" role="tablist" aria-label="Interfaces">
             <a href="#if-i2c" role="tab" data-if="i2c"><strong>I&sup2;C</strong><small>Sensors &amp; registers</small></a>
-            <a href="#if-spi" role="tab" data-if="spi"><strong>SPI</strong><small>Fast byte exchange</small></a>
+            <a href="#if-spi" role="tab" data-if="spi"><strong>SPI</strong><small>Full-duplex byte exchange</small></a>
             <a href="#if-uart" role="tab" data-if="uart"><strong>UART</strong><small>Logs &amp; commands</small></a>
-            <a href="#if-pins" role="tab" data-if="pins"><strong>GPIO &middot; PWM &middot; ADC</strong><small>Levels, pulses, volts</small></a>
-            <a href="#if-together" role="tab" data-if="together"><strong>All at once</strong><small>I&sup2;C + UART together</small></a>
+            <a href="#if-pins" role="tab" data-if="pins"><strong>AN &amp; PWM</strong><small>Samples and pulses</small></a>
+            <a href="#if-together" role="tab" data-if="together"><strong>Socket power</strong><small>Switched 3.3 V and 5 V</small></a>
           </div>
 
           <div class="stage" data-active="i2c">
@@ -143,73 +143,67 @@
               <text x="260" y="164" text-anchor="middle" class="pinout-addon-sub" data-caption>I&sup2;C</text>
 
               <g class="traces">
-                <path data-g="pins" d="M156 45h44"/><path data-g="pins" d="M156 75h44"/>
+                <path data-g="pins" d="M156 45h44"/>
                 <path data-g="spi" d="M156 105h44"/><path data-g="spi" d="M156 135h44"/><path data-g="spi" d="M156 165h44"/><path data-g="spi" d="M156 195h44"/>
-                <path data-g="pins" d="M364 45h-44"/><path data-g="pins" d="M364 75h-44"/>
+                <path data-g="pins" d="M364 45h-44"/>
                 <path data-g="uart" d="M364 105h-44"/><path data-g="uart" d="M364 135h-44"/>
                 <path data-g="i2c" d="M364 165h-44"/><path data-g="i2c" d="M364 195h-44"/>
+                <path data-g="rails" d="M156 225h44"/><path data-g="rails" d="M364 225h-44"/>
               </g>
 
               <g class="pins">
                 <g data-g="pins"><rect x="140" y="38" width="14" height="14" rx="3"/><text x="128" y="49" text-anchor="end">AN</text></g>
-                <g data-g="pins"><rect x="140" y="68" width="14" height="14" rx="3"/><text x="128" y="79" text-anchor="end">RST</text></g>
+                <g><rect x="140" y="68" width="14" height="14" rx="3"/><text x="128" y="79" text-anchor="end">RST</text></g>
                 <g data-g="spi"><rect x="140" y="98" width="14" height="14" rx="3"/><text x="128" y="109" text-anchor="end">CS</text></g>
                 <g data-g="spi"><rect x="140" y="128" width="14" height="14" rx="3"/><text x="128" y="139" text-anchor="end">SCK</text></g>
                 <g data-g="spi"><rect x="140" y="158" width="14" height="14" rx="3"/><text x="128" y="169" text-anchor="end">MISO</text></g>
                 <g data-g="spi"><rect x="140" y="188" width="14" height="14" rx="3"/><text x="128" y="199" text-anchor="end">MOSI</text></g>
-                <g data-g="pwr"><rect x="140" y="218" width="14" height="14" rx="3"/><text x="128" y="229" text-anchor="end">3V3</text></g>
+                <g data-g="rails"><rect x="140" y="218" width="14" height="14" rx="3"/><text x="128" y="229" text-anchor="end">3V3</text></g>
                 <g data-g="pwr"><rect x="140" y="248" width="14" height="14" rx="3"/><text x="128" y="259" text-anchor="end">GND</text></g>
                 <g data-g="pins"><rect x="366" y="38" width="14" height="14" rx="3"/><text x="392" y="49">PWM</text></g>
-                <g data-g="pins"><rect x="366" y="68" width="14" height="14" rx="3"/><text x="392" y="79">INT</text></g>
+                <g><rect x="366" y="68" width="14" height="14" rx="3"/><text x="392" y="79">INT</text></g>
                 <g data-g="uart"><rect x="366" y="98" width="14" height="14" rx="3"/><text x="392" y="109">RX</text></g>
                 <g data-g="uart"><rect x="366" y="128" width="14" height="14" rx="3"/><text x="392" y="139">TX</text></g>
                 <g data-g="i2c"><rect x="366" y="158" width="14" height="14" rx="3"/><text x="392" y="169">SCL</text></g>
                 <g data-g="i2c"><rect x="366" y="188" width="14" height="14" rx="3"/><text x="392" y="199">SDA</text></g>
-                <g data-g="pwr"><rect x="366" y="218" width="14" height="14" rx="3"/><text x="392" y="229">5V</text></g>
+                <g data-g="rails"><rect x="366" y="218" width="14" height="14" rx="3"/><text x="392" y="229">5V</text></g>
                 <g data-g="pwr"><rect x="366" y="248" width="14" height="14" rx="3"/><text x="392" y="259">GND</text></g>
               </g>
             </svg>
 
             <article id="if-i2c" class="panel" data-panel="i2c" data-caption="I&sup2;C">
               <p class="eyebrow">I&sup2;C</p>
-              <h3>Scan, read and write registers.</h3>
-              <p>Find every responding address, then read a register with a repeated START. Standard, fast and fast-plus speeds.</p>
-<pre class="code"><code>print([hex(a) for a in dev.i2c.scan()])
-data = dev.i2c.write_read(0x48, b"\x00", 2)</code></pre>
+              <h3>Read and write registers.</h3>
+              <p>Read a register at a known 7-bit address with a repeated START. Rev C physical validation is pending.</p>
+<pre class="code"><code data-lang="python">data = board.i2c.transfer(0x48, write=b"\x00", read_count=2)</code></pre>
             </article>
             <article id="if-spi" class="panel" data-panel="spi" data-caption="SPI">
               <p class="eyebrow">SPI</p>
               <h3>Exchange bytes, full duplex.</h3>
               <p>Pick a mode and a maximum clock. Every byte you send returns one byte back; chip select is handled for you, or held when you need it.</p>
-<pre class="code"><code>dev.spi.configure(mode=0, max_hz=6_000_000)
-reply = dev.spi.transfer(b"\x9f\x00\x00\x00")</code></pre>
+<pre class="code"><code data-lang="python">reply = board.spi.transfer(b"\x9f\x00\x00\x00", clock_hz=1_000_000, mode=0)</code></pre>
             </article>
             <article id="if-uart" class="panel" data-panel="uart" data-caption="UART">
               <p class="eyebrow">UART</p>
-              <h3>A normal serial port.</h3>
-              <p>The add-on's UART appears as a standard serial port. Set any baud rate and format; use it from Python or your favourite terminal.</p>
-<pre class="code"><code>dev.uart.baudrate = 115200
-print(dev.uart.readline())</code></pre>
+              <h3>Read raw serial bytes.</h3>
+              <p>Open the UID-matched serial port explicitly. UART uses 8N1; start with a short exchange at 115200 baud.</p>
+<pre class="code"><code data-lang="python">board.uart.open(baudrate=115200)
+try:
+    print(board.uart.read(16))
+finally:
+    board.uart.close()</code></pre>
             </article>
-            <article id="if-pins" class="panel" data-panel="pins" data-caption="GPIO &middot; PWM &middot; ADC">
-              <p class="eyebrow">GPIO &middot; PWM &middot; ADC</p>
-              <h3>Levels, pulses and volts.</h3>
-              <p>Reset an add-on, wait for its interrupt line, dim an LED with PWM, or read an analog output in millivolts.</p>
-<pre class="code"><code>dev.gpio.write("RST", False)
-dev.pwm.set(1000, 0.25)
-print(dev.adc.read()["mv"], "mV")</code></pre>
+            <article id="if-pins" class="panel" data-panel="pins" data-caption="AN &amp; PWM">
+              <p class="eyebrow">AN &amp; PWM</p>
+              <h3>Sample a signal or generate pulses.</h3>
+              <p>AN returns one 12-bit raw sample. Never connect 5 V directly to AN. PWM is a logic output and must be stopped explicitly.</p>
+<pre class="code"><code data-lang="python">print(board.an.read_raw())</code></pre>
             </article>
-            <article id="if-together" class="panel" data-panel="together" data-caption="I&sup2;C + UART">
-              <p class="eyebrow">ALL AT ONCE</p>
-              <h3>Read a sensor while the logs stream.</h3>
-              <p>Serial and bus commands travel on separate USB channels. Capture UART logs in a thread while your script talks I&sup2;C, with no mode switching.</p>
-<pre class="code"><code>def log():
-    while True:
-        if line := dev.uart.readline():
-            print(line)
-
-threading.Thread(target=log, daemon=True).start()
-temp = dev.i2c.write_read(0x48, b"\x00", 2)</code></pre>
+            <article id="if-together" class="panel" data-panel="together" data-caption="SOCKET POWER">
+              <p class="eyebrow">SOCKET POWER</p>
+              <h3>Switch both rails explicitly.</h3>
+              <p>Opening the SDK never turns on socket power. Closing it does not turn power off. Check wiring and voltage before enabling either rail; both switch together.</p>
+<pre class="code"><code data-lang="python">print(board.status())</code></pre>
             </article>
             <button class="motion-control" type="button" hidden>Pause animation</button>
           </div>
@@ -221,16 +215,15 @@ temp = dev.i2c.write_read(0x48, b"\x00", 2)</code></pre>
           <p class="eyebrow">02 / WORK IN PROGRESS</p>
           <h2 id="project-title">Small bridge.<br>Whole workflow.</h2>
           <p class="project-description">PinLynx is built for the everyday work of bringing an add-on to life: probe it, script it, test it, all from the tools you already use.</p>
-          <p class="project-description">Every feature is verified on real hardware before it lands in the docs.</p>
+          <p class="project-description">Rev C firmware 1.4.0 and protocol 1.1 have passed build and native checks. Physical validation is pending for I&sup2;C, SPI, analog input and PWM; sustained high-speed UART is not qualified.</p>
           <a class="text-link" href="https://github.com/pinlynx">See the project on GitHub <span aria-hidden="true">&#8599;</span></a>
         </div>
         <div class="project-board">
           <p class="board-heading">ON THE WORKBENCH <span class="status-dot"></span></p>
-          <div class="project-row"><span><strong>Firmware</strong><small>I&sup2;C, SPI, UART, GPIO, PWM and ADC</small></span><span class="phase">PROTOTYPE TESTED</span></div>
-          <div class="project-row"><span><strong>Python SDK</strong><small>One object, every interface</small></span><span class="phase">IN DEVELOPMENT</span></div>
-          <div class="project-row"><span><strong>Fast SPI</strong><small>Large transfers over a dedicated USB lane</small></span><span class="phase">PLANNED</span></div>
-          <div class="project-row"><span><strong>Hardware</strong><small>mikroBUS&trade; board for S, M and L add-ons</small></span><span class="phase">IN DEVELOPMENT</span></div>
-          <div class="project-row"><span><strong>Documentation</strong><small>Getting started &amp; Python API</small></span><span class="phase">IN PREPARATION</span></div>
+          <div class="project-row"><span><strong>Firmware</strong><small>Rev C: bus transactions, PWM, analog input and diagnostics</small></span><span class="phase">BENCH CHECKS PENDING</span></div>
+          <div class="project-row"><span><strong>Python SDK</strong><small>One import, board selection by USB serial number</small></span><span class="phase">IN DEVELOPMENT</span></div>
+          <div class="project-row"><span><strong>Hardware</strong><small>Rev C mikroBUS&trade; socket, 3.3 V logic and switched supply rails</small></span><span class="phase">IN DEVELOPMENT</span></div>
+          <div class="project-row"><span><strong>Documentation</strong><small>Diagnostic quickstart, safety notes and Python API</small></span><span class="phase">PREVIEW</span></div>
         </div>
       </section>
 

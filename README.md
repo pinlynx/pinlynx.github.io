@@ -1,7 +1,7 @@
 # PinLynx
 
-USB bridge for mikroBUS™ add-ons. Talk I²C, SPI and UART, drive GPIO and PWM,
-and read analog inputs from one Python script.
+USB bridge for mikroBUS™ add-ons. The Rev C development preview documents the
+Python SDK for I²C, SPI, UART, analog input, PWM and explicit socket power.
 
 **Website and documentation:** https://pinlynx.github.io/
 

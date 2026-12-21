@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>PinLynx</title>
-  <path d="M10 24 13 4l15 12h8L51 4l3 20v22a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12Z" fill="#17382e"/>
-  <path d="M13 4 12 0M51 4l1-4" stroke="#17382e" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="m16 13 1-5 6 5M48 13l-1-5-6 5" fill="none" stroke="#d4ed9a" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="23" cy="31" r="5" fill="#d4ed9a"/>
-  <circle cx="41" cy="31" r="5" fill="#d4ed9a"/>
-  <g fill="#2f9e6c">
+  <path d="M10 24 13 4l15 12h8L51 4l3 20v22a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12Z" fill="#ff9b66"/>
+  <path d="M13 4 12 0M51 4l1-4" stroke="#ff9b66" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m16 13 1-5 6 5M48 13l-1-5-6 5" fill="none" stroke="#352722" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="23" cy="31" r="5" fill="#352722"/>
+  <circle cx="41" cy="31" r="5" fill="#352722"/>
+  <g fill="#352722">
     <rect x="21" y="45" width="4" height="4" rx="1"/>
     <rect x="30" y="45" width="4" height="4" rx="1"/>
     <rect x="39" y="45" width="4" height="4" rx="1"/>

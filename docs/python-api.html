@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PinLynx Python API for I2C, SPI, UART, GPIO, PWM and ADC.">
+  <meta name="description" content="PinLynx Rev C Python API for socket power, I2C, SPI, UART, analog input and PWM.">
   <title>Python API - PinLynx Docs</title>
   <link rel="icon" href="../assets/pinlynx-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -31,10 +31,11 @@
         <a href="./">Overview</a>
         <a href="getting-started.html">Getting started</a>
         <a class="active" aria-current="page" href="python-api.html">Python API</a>
+        <a class="sub" href="#socket-power">Socket power and safety</a>
         <a class="sub" href="#i2c">I²C</a>
         <a class="sub" href="#spi">SPI</a>
         <a class="sub" href="#uart">UART</a>
-        <a class="sub" href="#pins">GPIO, PWM and ADC</a>
+        <a class="sub" href="#pins">Analog input and PWM</a>
         <a class="sub" href="#limits">Limits</a>
         <a href="troubleshooting.html">Troubleshooting</a>
       </nav>
@@ -45,63 +46,53 @@
       <p class="breadcrumb">PinLynx / Documentation / Python API</p>
       <p class="eyebrow">02 / API</p>
       <h1>Python API</h1>
-      <p class="lede">One object, every interface. All examples use <code>dev</code> from <code>with PinLynx.open("COM7") as dev:</code>.</p>
+      <p class="lede">Rev C development preview for firmware 1.4.0 and protocol 1.1. Examples use <code>board</code> from the <a href="getting-started.html#connect">quickstart</a>. I&sup2;C, SPI, analog input and PWM await physical validation on this revision.</p>
 
       <div class="page-content">
+        <h2 id="socket-power">Socket power and signal safety</h2>
+        <div class="notice"><strong>Check add-on wiring and voltage before enabling power.</strong><p>Use 3.3 V logic. The socket's 5 V pin is a supply, not a signal level. Keep AN between GND and VREF+ and no higher than 3.3 V. Never connect 5 V directly to AN or drive AN on an unpowered board. PWM is a logic signal, not a power output.</p></div>
+        <p>Opening the board or UART never enables socket power. <code>board.set_socket_power(True)</code> enables both socket rails (3.3 V and 5 V) together; <code>board.set_socket_power(False)</code> switches them off. An acknowledgment is not a voltage measurement.</p>
+        <p>For the peripheral examples below, check wiring and enable power explicitly first. When finished, stop PWM if it was started, then switch off both rails. Closing the handle does neither. If a command outcome is unknown, follow <a href="troubleshooting.html#no-reply">the recovery guidance</a>.</p>
+
         <h2 id="i2c">I&sup2;C</h2>
-        <p>Use <code>scan()</code> to find responding addresses, <code>write()</code> and <code>read()</code> for separate transactions, or <code>write_read()</code> to read a register with a repeated START. Replace the example address and register with values from your add-on's documentation.</p>
-        <pre class="code"><code data-lang="python">addresses = dev.i2c.scan()                  # [0x48, ...]
-dev.i2c.write(0x48, b"\x01\x60")            # write a register
-data = dev.i2c.write_read(0x48, b"\x00", 2) # read 2 bytes from register 0
-dev.i2c.set_frequency(400)                  # 100, 400 or 1000 kHz</code></pre>
-        <p>Addresses are unshifted 7-bit values (<code>0x08</code> to <code>0x77</code>). The bus starts at 100 kHz.</p>
+        <p>Use <code>transfer()</code> for a write, read, or combined transaction. The combined form uses a repeated START. Replace the example address and register using the add-on's documentation. Addresses are unshifted 7-bit values (<code>0x08</code> to <code>0x77</code>).</p>
+        <pre class="code"><code data-lang="python">data = board.i2c.transfer(0x48, write=b"\x00", read_count=2)</code></pre>
 
         <h2 id="spi">SPI</h2>
-        <p><code>configure()</code> selects a mode (0 to 3) and returns the closest clock that doesn't exceed your requested maximum. <code>transfer()</code> returns one received byte for every byte sent and drives chip select automatically.</p>
-        <pre class="code"><code data-lang="python">clock = dev.spi.configure(mode=0, max_hz=6_000_000)
-reply = dev.spi.transfer(b"\x9f\x00\x00\x00")   # e.g. read a JEDEC ID
-print(clock, reply.hex())</code></pre>
-        <p>Pass <code>hold_cs=True</code> to keep chip select active for the next transfer, or <code>manual_cs=True</code> to leave chip select alone so you can drive it yourself.</p>
+        <p>Each byte sent returns one received byte. Set the mode and requested clock per transfer; the effective clock may be lower.</p>
+        <pre class="code"><code data-lang="python">reply = board.spi.transfer(b"\x9f\x00\x00\x00", clock_hz=1_000_000, mode=0)
+print(reply.hex())</code></pre>
+        <p>The default <code>cs="release"</code> asserts chip select for the transfer and releases it afterwards. Use <code>"hold"</code> and then <code>"continue_release"</code> or <code>"continue_hold"</code> to chain transfers, or <code>"inactive"</code> to clock bytes without asserting CS. Holds expire after 250 ms; other wire commands release CS.</p>
 
         <h2 id="uart">UART</h2>
-        <p><code>dev.uart</code> is a regular <a href="https://pyserial.readthedocs.io/">pySerial</a> connection. It opens at 115200 baud, 8N1; set the baud rate and format your add-on expects.</p>
-        <pre class="code"><code data-lang="python">dev.uart.baudrate = 9600
-dev.uart.write(b"AT\r\n")
-print(dev.uart.readline())   # b"" on timeout</code></pre>
-        <p>UART and the other interfaces travel on separate USB channels, so you can read the log in a background thread while the main script talks I&sup2;C:</p>
-        <pre class="code"><code data-lang="python">import threading
+        <p>Open the board's UID-matched serial interface explicitly. UART uses raw 8N1 bytes with no flow control. Use one caller per board.</p>
+        <pre class="code"><code data-lang="python">board.uart.open(baudrate=115200)
+try:
+    board.uart.write(b"AT\r\n")
+    print(board.uart.read(16))
+finally:
+    board.uart.close()</code></pre>
 
-def log():
-    while True:
-        if line := dev.uart.readline():
-            print("log:", line)
-
-threading.Thread(target=log, daemon=True).start()
-temp = dev.i2c.write_read(0x48, b"\x00", 2)</code></pre>
-
-        <h2 id="pins">GPIO, PWM and ADC</h2>
-        <table>
-          <thead><tr><th>Task</th><th>Example</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Read an input</strong></td><td><code>dev.gpio.read("INT")</code></td><td><code>True</code> for high. Omit the name for a dictionary of all levels.</td></tr>
-            <tr><td><strong>Drive an output</strong></td><td><code>dev.gpio.configure("RST", "output", True)</code><br><code>dev.gpio.write("RST", False)</code></td><td>Starts high, then drives low.</td></tr>
-            <tr><td><strong>Generate PWM</strong></td><td><code>dev.pwm.set(1000, 0.25)</code></td><td>1 kHz at 25&nbsp;% duty; returns the actual frequency. <code>dev.pwm.stop()</code> stops and drives low.</td></tr>
-            <tr><td><strong>Read an analog input</strong></td><td><code>dev.adc.read()</code></td><td>Returns <code>raw</code> (12-bit), <code>mv</code> (input millivolts) and <code>vdda_mv</code> (reference).</td></tr>
-          </tbody>
-        </table>
-        <p>Configuring <code>PWM</code> as GPIO stops PWM. Reading the ADC switches <code>AN</code> to analog input.</p>
+        <h2 id="pins">Analog input and PWM</h2>
+        <p><code>board.an.read_raw()</code> reads a single 12-bit sample (0&ndash;4095), not a calibrated voltage. PWM duty is specified in percent; <code>25</code> means 25%. The return value describes applied timer settings, not a measured waveform.</p>
+        <pre class="code"><code data-lang="python">print(board.an.read_raw())</code></pre>
+        <pre class="code"><code data-lang="python">settings = board.pwm.set(frequency_hz=1000, duty_percent=25)
+try:
+    print(settings)
+    input("Press Enter to stop PWM.")
+finally:
+    board.pwm.stop()</code></pre>
 
         <h2 id="limits">Limits</h2>
         <table>
-          <thead><tr><th>Interface</th><th>Per call</th><th>Speed</th></tr></thead>
+          <thead><tr><th>Interface</th><th>SDK contract and validation</th></tr></thead>
           <tbody>
-            <tr><td><strong>I&sup2;C</strong></td><td>Up to 57 bytes written or read; a combined <code>write_read</code> takes up to 56 + 57 bytes.</td><td>100, 400 or 1000 kHz</td></tr>
-            <tr><td><strong>SPI</strong></td><td>Up to 56 bytes. Use <code>hold_cs=True</code> to chain longer transactions.</td><td>Bus clock up to 12 MHz</td></tr>
-            <tr><td><strong>UART</strong></td><td>Streamed, no per-call limit.</td><td>Any standard baud rate</td></tr>
+            <tr><td><strong>I&sup2;C</strong></td><td>SDK accepts 100 or 400 kHz. Check <code>max_i2c_bytes</code> in <code>info()</code> for the per-direction limit. Physical validation pending.</td></tr>
+            <tr><td><strong>SPI</strong></td><td>Modes 0&ndash;3. Check <code>max_spi_bytes</code> in <code>info()</code>. Requested clock is not measured throughput. Physical validation pending.</td></tr>
+            <tr><td><strong>UART</strong></td><td>Use 115200 baud to start. The advertised maximum is not a throughput guarantee; sustained 3 Mbaud TX and duplex are not qualified.</td></tr>
           </tbody>
         </table>
-        <div class="notice"><strong>Bus clock is not throughput</strong><p>The SPI clock is the speed on the wire. Each call is one USB round trip, so many small transfers take longer than the clock suggests. A dedicated fast lane for large SPI transfers is planned.</p></div>
-        <p>Calls never retry automatically. If a command gets no reply, reopen the session; see <a href="troubleshooting.html#no-reply">Troubleshooting</a>.</p>
+        <p>Commands are not replayed automatically. If the outcome is unknown, see <a href="troubleshooting.html#no-reply">Troubleshooting</a>.</p>
       </div>
 
       <nav class="page-nav" aria-label="Previous and next page"><a class="prev" href="getting-started.html"><span>&larr; Previous</span><strong>Getting started</strong></a><a class="next" href="troubleshooting.html"><span>Next &rarr;</span><strong>Troubleshooting</strong></a></nav>
